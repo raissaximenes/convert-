@@ -54,10 +54,20 @@ form.onsubmit = (event) => {
 //funcao para converter a moeda
 function convertCurrency(amount, price, symbol){
   try {
+    description.textContent =`${symbol} 1 = ${formatCurrencyBRL(price)}` //exibe a cotacao da moeda selecionada
+
     footer.classList.add ("show-result") //aplica a classe que exibe o footer para mostrar o resultado
   } catch (error) {
     console.log(error)
     footer.classList.remove ("show-result") //remove a classe do footer removendo ele da tela
     alert ("Não foi possível fazer a conversão. Tente novamente mais tarde.")
   }
+}
+//formata a moeda em real brasileiro
+function formatCurrencyBRL (value) {
+  //converte para numero para utilizar o toLocalString para formatar no padrao BRL
+  return Number(value).toLocaleString("pt-BR", { 
+    style:"currency",
+    currency:"BRL",
+  })
 }
